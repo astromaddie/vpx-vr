@@ -5,12 +5,26 @@ repo. On the Steam Frame it's a native Linux ARM64 build using BGFX/Vulkan and O
 normal Steam library entry. No streaming PC, x86 translation or Lepton. It adds the packaging, the Frame's
 controller bindings and a helper that makes a Steam entry for each table.
 
-You need your own tables and ROMs. The only table in the package is upstream's example table. There are no
-prebuilt releases. You run the manual
+You need your own tables and ROMs. The only table in the package is upstream's example table.
+
+## Install
+
+Download the install ZIP from the [releases page](https://github.com/astromaddie/vpx-vr/releases).
+Unzip it and run this on the Frame, in a terminal or over SSH:
+
+```sh
+./install-vpx.sh
+```
+
+From a computer that can SSH to the Frame, use `./install-vpx.sh --frame steamos@frame.local` instead.
+It adds Visual Pinball X to your library at 72 Hz and 2160x2160 per eye, and opens the example table.
+Steam restarts once while it does that. For your own tables, run
+`~/Games/VPX/install-vpx.sh --add-table "/path/to/table.vpx" "Table Name"`. Each gets its own library entry.
+
+[docs/SteamFrame.md](docs/SteamFrame.md) has the table helper and the display settings. If you'd
+rather build it yourself, the manual
 [Steam Frame ARM64 workflow](https://github.com/astromaddie/vpx-vr/actions/workflows/frame-arm64.yml)
-on GitHub, download the archive it makes and install it on the Frame with `install-bundle.sh`.
-[docs/SteamFrame.md](docs/SteamFrame.md) has the steps, the table helper and the display settings
-(72 Hz, 2160x2160 per eye). The [VR architecture](docs/VR_ARCHITECTURE.md) covers the renderer.
+on GitHub makes the archive. The [VR architecture](docs/VR_ARCHITECTURE.md) covers the renderer.
 
 It's a development build. Controller input, comfort and compatibility still need checking table by table,
 and the guide says which checks to run. It's a personal project, so I'm not promising support or releases.
@@ -43,7 +57,7 @@ This project was started by Randy Davis, open sourced in 2010 and continued by t
 
 ## Download
 
-Upstream releases are on the [vpinball releases page](https://github.com/vpinball/vpinball/releases). This fork has none.
+Upstream's releases are on the [vpinball releases page](https://github.com/vpinball/vpinball/releases). They're the desktop builds. The Steam Frame build is on [this fork's releases page](https://github.com/astromaddie/vpx-vr/releases).
 
 ## Documentation
 
