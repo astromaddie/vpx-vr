@@ -1,0 +1,30 @@
+Visual Pinball X @VERSION@ for Steam Frame
+=========================================
+
+A native Linux ARM64 build of Visual Pinball X (my fork of vpinball/vpinball) with
+OpenXR, running as a normal Steam library entry. You bring your own tables and ROMs;
+the only table in here is upstream's example table.
+
+Install on the Frame from a terminal or over SSH:
+
+    ./install-vpx.sh
+
+or from a computer that can SSH to the headset:
+
+    ./install-vpx.sh --frame steamos@frame.local
+
+Steam restarts once while it adds "Visual Pinball X" to the library. It opens the
+example table. Put each of your tables in its own folder with its ROMs and other
+files, then add it with
+
+    ~/Games/VPX/install-vpx.sh --add-table "/path/to/table.vpx" "Table Name"
+
+Each table gets its own library entry. Settings and saves live in
+~/.local/share/VPXFrame/10.8. Running the installer again with a newer download
+upgrades in place and keeps them.
+
+./install-vpx.sh --uninstall takes the entries and ~/Games/VPX away (your tables,
+ROMs, settings and saves stay).
+
+Source: https://github.com/astromaddie/vpx-vr
+GPLv3+ for most files, see LICENSE.txt.
