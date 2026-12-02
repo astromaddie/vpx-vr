@@ -1,9 +1,24 @@
 # Visual Pinball for Steam Frame
 
-This fork adds native Linux ARM64/OpenXR packaging and Valve Frame controller support.
-See the [Steam Frame build, installation and table guide](docs/SteamFrame.md) and
-[VR architecture](docs/VR_ARCHITECTURE.md). Builds are available from the manual
-[Steam Frame ARM64 workflow](https://github.com/astromaddie/vpx-vr/actions/workflows/frame-arm64.yml).
+This is my fork of [vpinball/vpinball](https://github.com/vpinball/vpinball), the official Visual Pinball
+repo. On the Steam Frame it's a native Linux ARM64 build using BGFX/Vulkan and OpenXR, launched as a
+normal Steam library entry. No streaming PC, x86 translation or Lepton. It adds the packaging, the Frame's
+controller bindings and a helper that makes a Steam entry for each table.
+
+You need your own tables and ROMs. The only table in the package is upstream's example table. There are no
+prebuilt releases. You run the manual
+[Steam Frame ARM64 workflow](https://github.com/astromaddie/vpx-vr/actions/workflows/frame-arm64.yml)
+on GitHub, download the archive it makes and install it on the Frame with `install-bundle.sh`.
+[docs/SteamFrame.md](docs/SteamFrame.md) has the steps, the table helper and the display settings
+(72 Hz, 2160x2160 per eye). The [VR architecture](docs/VR_ARCHITECTURE.md) covers the renderer.
+
+It's a development build. Controller input, comfort and compatibility still need checking table by table,
+and the guide says which checks to run. It's a personal project, so I'm not promising support or releases.
+
+Visual Pinball is under upstream's license, GPLv3+ for most files. See [LICENSE](LICENSE).
+The rest of this page is the upstream README.
+
+---
 
 *An open source pinball table editor and simulator.*
 
@@ -28,7 +43,7 @@ This project was started by Randy Davis, open sourced in 2010 and continued by t
 
 ## Download
 
-All releases are available on the [releases page](https://github.com/vpinball/vpinball/releases).
+Upstream releases are on the [vpinball releases page](https://github.com/vpinball/vpinball/releases). This fork has none.
 
 ## Documentation
 
